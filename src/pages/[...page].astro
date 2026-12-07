@@ -140,10 +140,10 @@ const setHasSleeves = (id: string) => SLEEVE_IMGS[id]?.every((f) => sleeves.has(
               const has = owned.has(c.id);
               return (
                 <li class:list={["card", { owned: has }]} data-num={c.num} data-name={c.name} data-owned={has ? "1" : ""}>
-                  <div class="thumb">
+                  <button type="button" class="thumb" data-id={c.id} data-img={c.img} aria-label={`Ver detalles de ${c.name} #${c.num}`}>
                     <img src={c.img} alt={`${c.name} #${c.num} — ${set.name}`} loading="lazy" width="245" height="342" />
                     {has && <span class="check" aria-label="La tengo">✓</span>}
-                  </div>
+                  </button>
                   <div class="meta">
                     <span class="code">{cardCode(set, c.num)}</span>
                     <span class="name">{c.name}</span>
@@ -160,6 +160,16 @@ const setHasSleeves = (id: string) => SLEEVE_IMGS[id]?.every((f) => sleeves.has(
       <p>Prueba con otro nombre, número o quita algún filtro.</p>
     </div>
   </main>
+
+  <dialog class="card-dlg" id="cardDlg">
+    <div class="dlg-body">
+      <button type="button" class="btn btn-icon dlg-close" id="cardDlgClose" aria-label="Cerrar" title="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <div class="dlg-img"><img id="cardDlgImg" alt="" /></div>
+      <div class="dlg-info" id="cardDlgInfo" aria-live="polite"></div>
+    </div>
+  </dialog>
 
   <!-- ponytail: print-only list + window.print(); browser "Save as PDF" does the rest, no PDF lib -->
   <section class="print-only">
